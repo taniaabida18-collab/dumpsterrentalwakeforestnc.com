@@ -69,7 +69,7 @@ p { margin: 0 0 14px; max-width: 72ch; }
 .breadcrumbs li + li::before { content: "/"; margin: 0 9px; opacity: .6; }
 
 /* Hero */
-.hero { background: linear-gradient(160deg, #0a5a2e, #023417); color: #d8eadd; padding-block: 34px 46px; }
+.hero { background: url("/assets/img/hero-bg.svg") left bottom / max(100%, 1500px) auto no-repeat, radial-gradient(ellipse at 75% 15%, rgba(46,139,74,.45), rgba(46,139,74,0) 60%), linear-gradient(160deg, #0a5a2e, #023417); color: #d8eadd; padding-block: 34px 104px; }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 52px; align-items: center; }
 .hero-in.solo { display: block; }
 .hero h1 { color: white; }
@@ -198,7 +198,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 }
 @media (max-width: 700px) {
   .section { padding-block: 40px; }
-  .hero { padding-block: 22px 34px; }
+  .hero { padding-block: 22px 84px; }
   .grid.two { grid-template-columns: 1fr; }
   .toc ol { columns: 1; }
   .card, .callout, .case { padding: 18px; }
