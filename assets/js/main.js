@@ -133,15 +133,13 @@ if (toggle && nav) {
   if (matchMedia("(hover: hover)").matches) document.addEventListener("mouseout", onLeave);
 })();
 
-/* Quote forms: send through Web3Forms when a key is set, otherwise open a pre-filled email. */
+/* Quote forms: open the visitor's email app with the request filled in. */
 (function () {
-  const forms = document.querySelectorAll(".quote-form");
-  forms.forEach((form) => {
+  document.querySelectorAll(".quote-form").forEach((form) => {
     const status = form.querySelector(".qf-status");
     const say = (msg, ok) => { status.textContent = msg; status.className = "qf-status " + (ok ? "ok" : "err"); };
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (form.botcheck && form.botcheck.checked) return;
       let bad = null;
       form.querySelectorAll("[required]").forEach((el) => {
         const empty = el.type === "checkbox" ? !el.checked : !el.value.trim();
@@ -150,22 +148,10 @@ if (toggle && nav) {
       });
       if (bad) { say("Please fill in the required fields and tick the consent box.", false); bad.focus(); return; }
       const data = new FormData(form);
-      const key = data.get("access_key");
-      const lines = [["Name", "name"], ["Phone", "phone"], ["Email", "email"], ["Delivery address / ZIP", "address"], ["Dumpster size", "size"], ["Rental period", "rental_period"], ["Project type", "project"], ["Preferred delivery date", "delivery_date"], ["Details", "details"]]
+      const body = [["Name", "name"], ["Phone", "phone"], ["Email", "email"], ["Delivery address / ZIP", "address"], ["Dumpster size", "size"], ["Rental period", "rental_period"], ["Project type", "project"], ["Preferred delivery date", "delivery_date"], ["Details", "details"]]
         .map(([label, k]) => label + ": " + (data.get(k) || "-")).join("\n");
-      const mailto = () => {
-        location.href = "mailto:" + form.dataset.email + "?subject=" + encodeURIComponent("Dumpster rental quote request") + "&body=" + encodeURIComponent(lines + "\n\nSent from the quote form on dumpsterrentalwakeforestnc.com");
-        say("Your email app should open with your request filled in. Press send, or call (984) 237-6242.", true);
-      };
-      if (!key || key.indexOf("YOUR_") === 0) { mailto(); return; }
-      const btn = form.querySelector(".qf-submit"); btn.disabled = true; say("Sending your request...", true);
-      try {
-        const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: data });
-        const json = await res.json();
-        if (json.success) { form.reset(); say("Thanks! Your request was sent. We'll be in touch soon, or call (984) 237-6242 if it's urgent.", true); }
-        else { mailto(); }
-      } catch (err) { mailto(); }
-      btn.disabled = false;
+      location.href = "mailto:" + form.dataset.email + "?subject=" + encodeURIComponent("Dumpster rental quote request") + "&body=" + encodeURIComponent(body + "\n\nSent from the quote form on dumpsterrentalwakeforestnc.com");
+      say("Your email app should open with your request filled in. Press send, or call (984) 237-6242.", true);
     });
   });
 })();
