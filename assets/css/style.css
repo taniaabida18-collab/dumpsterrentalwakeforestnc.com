@@ -392,3 +392,6 @@ tbody tr:last-child > * { border-bottom: 0; }
 .cta-band .quote-form a { color: var(--cta); }
 .quote-form label:not(.qf-consent) { display: block; }
 .quote-form label:not(.qf-consent) > input, .quote-form label:not(.qf-consent) > select, .quote-form label:not(.qf-consent) > textarea { display: block; margin-top: 5px; }
+
+/* v12 photos */
+.photo{margin:1.5rem 0;}.photo img{display:block;max-width:100%;height:auto;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.08)}.photo figcaption{font-size:.9rem;color:#5a6470;margin-top:.5rem}
